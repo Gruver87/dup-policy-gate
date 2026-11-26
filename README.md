@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://github.com/Gruver87">
+    <img src="https://raw.githubusercontent.com/Gruver87/Gruver87/main/assets/card-dup-policy-gate.png" alt="dup-policy-gate — Deterministic Pre-Order Safety Firewall" width="880" />
+  </a>
+</p>
+
 # DUP Policy Gate
 
 [![ci](https://github.com/Gruver87/dup-policy-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/Gruver87/dup-policy-gate/actions/workflows/ci.yml)
