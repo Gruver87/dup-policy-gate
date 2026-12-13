@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dup-policy-gate"
-version = "0.1.0"
+version = "0.1.1"
 description = "Fail-closed spot-only policy gate before any order (FUTURES_BLOCK, size caps, audit)"
 readme = "README.md"
 license = { text = "MIT" }

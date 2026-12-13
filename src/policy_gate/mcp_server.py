@@ -1,4 +1,7 @@
-"""MCP stdio — policy check tools (no order placement)."""
+"""MCP stdio — policy check tools (no order placement).
+
+Tool docstrings are Presenter-grade TDQS prose (Call first / Not X / returns).
+"""
 
 from __future__ import annotations
 
@@ -19,7 +22,7 @@ _engine = PolicyEngine(load_policy())
 
 @mcp.tool()
 def policy_status() -> str:
-    """Policy config + key presence booleans (no secrets)."""
+    """Discovery entry: return {ok, tool_version, policy, keys booleans, futures_auto:false, note} without secrets. Call first before policy_check_order or policy_check_json so agents see caps and FUTURES_BLOCK. Read-only. Not an order intent evaluate (policy_check_order / policy_check_json). Never places orders; not financial advice. Status ≠ PASS."""
     return json.dumps(
         {
             "ok": True,
@@ -46,7 +49,7 @@ def policy_check_order(
     ops_ready: bool | None = None,
     audit: bool = False,
 ) -> str:
-    """Evaluate an order intent against FUTURES_BLOCK / size caps. Never places orders."""
+    """Evaluate a structured order intent (symbol/side/market/…) against FUTURES_BLOCK and size caps; returns decision JSON. Never places orders. Prefer after policy_status. Not a raw JSON blob evaluate (policy_check_json) and not a status snapshot (policy_status). dry_run default true; audit=true appends the decision log. Decision ≠ PASS / ≠ trade execution."""
     intent = OrderIntent(
         symbol=symbol,
         side=side,
@@ -66,7 +69,7 @@ def policy_check_order(
 
 @mcp.tool()
 def policy_check_json(intent_json: str, audit: bool = False) -> str:
-    """Evaluate a full intent JSON object string."""
+    """Evaluate a full OrderIntent JSON object string against the same policy engine; returns decision or {allowed:false,error}. Use when the caller already has intent JSON. Not field-wise order check (policy_check_order) and not policy/keys snapshot (policy_status). Never places orders. Invalid JSON → allowed false. Decision ≠ PASS / ≠ trade execution."""
     try:
         data: Any = json.loads(intent_json)
     except json.JSONDecodeError as exc:
