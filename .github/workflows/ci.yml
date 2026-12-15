@@ -13,8 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Pin macos-14: macos-latest (26) often queues/cancels ~15m on this org.
-        os: [ubuntu-latest, windows-latest, macos-14]
+        # macos-14 unsupported on this org runners; keep latest + job timeout.
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
