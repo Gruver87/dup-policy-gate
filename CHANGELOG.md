@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 — 2026-12-15
+
+- Product README: generic intent/risk filter positioning; KuCoin/Radar as first
+  stand, not the only framing.
+
 ## 0.1.2 — 2026-12-13
 
 - Fix ruff E501 on MCP TDQS docstrings (multiline). Continues Presenter-style

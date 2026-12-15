@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="https://github.com/Gruver87">
-    <img src="https://raw.githubusercontent.com/Gruver87/Gruver87/main/assets/card-dup-policy-gate.png" alt="dup-policy-gate — Deterministic Pre-Order Safety Firewall" width="880" />
+  <a href="https://github.com/Gruver87/dup-policy-gate">
+    <img src="https://raw.githubusercontent.com/Gruver87/Gruver87/main/assets/card-dup-policy-gate.png" alt="dup-policy-gate — Intent policy firewall" width="880" />
   </a>
 </p>
 
@@ -8,51 +8,50 @@
 
 [![ci](https://github.com/Gruver87/dup-policy-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/Gruver87/dup-policy-gate/actions/workflows/ci.yml)
 
-**Org:** [DUP Labs](https://github.com/Gruver87) · **Author:** Uladzimir Dabranski  
-**Version:** `0.1.0` · Fail-closed **spot-only** policy before any order
+**Лёгкий fail-closed фильтр намерений (intents) и лимитов риска перед выполнением действий AI-агентом. Проверяет intent — ордера сам не выставляет.**
 
-Intent policy gate for agents that may spend money or change risk. Pattern is reusable
-beyond crypto (caps, market-mode blocks, audit JSONL). First stand: Market Radar spot-only.
+## Что делает
 
-Checks intents. Does **not** place orders. **FUTURES_BLOCK** always.  
-Live without KuCoin Spot keys in env → **refuse** (dry_run still allowed).
+- Принимает JSON-intent (действие, лимиты, режим).
+- Разрешает (`ALLOW`) или отказывает (`REFUSE`) по политике.
+- Пишет audit JSONL для разбора.
+- Отдаёт те же проверки через MCP (`policy_status`, `policy_check_order`, `policy_check_json`).
 
-**Beginner?** → [`docs/START_HERE.md`](docs/START_HERE.md)
+Паттерн общий (caps, market-mode blocks). Первый стенд — spot-only контур Market Radar: futures всегда блокируются; live без ключей → refuse (dry_run можно).
 
-| Related | Role |
-|---------|------|
-| [`dup-market-radar`](https://github.com/Gruver87/dup-market-radar) | Spot ops / trade API |
-| [`dup-evidence-graph`](https://github.com/Gruver87/dup-evidence-graph) | ops_ready / soak honesty |
-| [`dup-radar-news-mcp`](https://github.com/Gruver87/dup-radar-news-mcp) | Digests (no orders) |
-
-## Quick demo
-
-```bash
-make demo
-# or: bash scripts/demo.sh
-# Windows: .\scripts\demo_policy.ps1
-```
-
-## Install
+## Установка
 
 ```bash
 python -m pip install -e ".[dev]"
-make test   # or: .\scripts\test_all.ps1
 ```
 
-## CLI
+## Быстрый старт
 
 ```bash
+make demo
+# Windows: .\scripts\demo_policy.ps1
+
 python -m policy_gate status
 python -m policy_gate evaluate --file intent.json --assume-keys no
 ```
 
 Exit `0` = ALLOW · `1` = REFUSE.
 
+Новичкам: [`docs/START_HERE.md`](docs/START_HERE.md).
+
 ## MCP
 
-See [`mcp.json`](mcp.json) — tools `policy_status`, `policy_check_order`, `policy_check_json`.
+См. [`mcp.json`](mcp.json).
+
+## Документация
+
+| Doc | Topic |
+|-----|--------|
+| [`docs/START_HERE.md`](docs/START_HERE.md) | Первый прогон |
+| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | История |
 
 ## License
 
 MIT — [`LICENSE`](LICENSE).
+
+Author: **Uladzimir Dabranski (D.U.P.)** · Org: **DUP Labs** · **v0.1.3**
